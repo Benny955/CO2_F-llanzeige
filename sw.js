@@ -1,4 +1,4 @@
-const CACHE_NAME = 'co2-fill-v1';
+const CACHE_NAME = 'co2-fill-v2';
 const ASSETS = [
   './',
   './index.html',

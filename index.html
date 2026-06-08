@@ -169,12 +169,14 @@
           <div class="config-body" id="configBody">
             <div class="config-row">
               <div class="config-field">
-                <label for="configTare">Leergewicht (Tara)</label>
-                <input type="number" id="configTare" class="config-input" value="730" min="400" max="1000">
+                <label for="configTareStamped">Eingeprägte Tara (g)</label>
+                <input type="number" id="configTareStamped" class="config-input" value="680" min="300" max="1000">
+                <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Leergewicht: <span id="calculatedEmptyLabel">730</span>g (inkl. 50g Ventil)</span>
               </div>
               <div class="config-field">
-                <label for="configCapacity">CO₂-Kapazität (Netto)</label>
-                <input type="number" id="configCapacity" class="config-input" value="425" min="200" max="1000">
+                <label for="configFullWeight">Vollgewicht (g)</label>
+                <input type="number" id="configFullWeight" class="config-input" value="1155" min="500" max="2000">
+                <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Netto-CO₂: <span id="calculatedCapacityLabel">425</span>g</span>
               </div>
             </div>
             <button class="restore-btn" id="restoreDefaultsBtn">Standardwerte wiederherstellen</button>
@@ -198,7 +200,7 @@
   </main>
 
   <footer>
-    <p>CO₂-Füllanzeige &copy; 2026 &bull; Formel: (Gesamtgewicht - <span id="footerTare">730</span>g) / <span id="footerCapacity">425</span>g</p>
+    <p>CO₂-Füllanzeige &copy; 2026 &bull; Formel: (Gesamtgewicht - Leergewicht <span id="footerTare">730</span>g) / Netto-CO₂ <span id="footerCapacity">425</span>g</p>
   </footer>
 
   <script src="app.js"></script>

@@ -1,7 +1,9 @@
 // State Variables
-let tareWeight = 730;
-let co2Capacity = 425;
-let currentWeight = 730;
+let tareStamped = 680;
+let weightFull = 1155;
+let tareWeight = 730; // Stamped Tara + 50g
+let co2Capacity = 425; // Vollgewicht - Leergewicht
+let currentWeight = 1155;
 let history = [];
 
 // DOM Elements
@@ -23,8 +25,10 @@ const presetFullLabel = document.getElementById('presetFullLabel');
 
 const configHeader = document.getElementById('configHeader');
 const configBody = document.getElementById('configBody');
-const configTare = document.getElementById('configTare');
-const configCapacity = document.getElementById('configCapacity');
+const configTareStamped = document.getElementById('configTareStamped');
+const configFullWeight = document.getElementById('configFullWeight');
+const calculatedEmptyLabel = document.getElementById('calculatedEmptyLabel');
+const calculatedCapacityLabel = document.getElementById('calculatedCapacityLabel');
 const restoreDefaultsBtn = document.getElementById('restoreDefaultsBtn');
 
 const saveLogBtn = document.getElementById('saveLogBtn');
@@ -34,36 +38,46 @@ const historyList = document.getElementById('historyList');
 const footerTare = document.getElementById('footerTare');
 const footerCapacity = document.getElementById('footerCapacity');
 
+// Recalculate derived cylinder weights
+function recalculateDerivedValues() {
+  tareWeight = tareStamped + 50;
+  co2Capacity = weightFull - tareWeight;
+  
+  if (calculatedEmptyLabel) calculatedEmptyLabel.textContent = tareWeight;
+  if (calculatedCapacityLabel) calculatedCapacityLabel.textContent = co2Capacity;
+}
+
 // Load configurations and history from Local Storage
 function loadFromLocalStorage() {
-  const storedTare = localStorage.getItem('co2_tare_weight');
-  const storedCapacity = localStorage.getItem('co2_capacity');
+  const storedTareStamped = localStorage.getItem('co2_tare_stamped');
+  const storedFullWeight = localStorage.getItem('co2_full_weight');
   const storedHistory = localStorage.getItem('co2_measurement_history');
 
-  if (storedTare) {
-    tareWeight = parseInt(storedTare, 10);
-    configTare.value = tareWeight;
+  if (storedTareStamped) {
+    tareStamped = parseInt(storedTareStamped, 10);
+    configTareStamped.value = tareStamped;
   }
-  if (storedCapacity) {
-    co2Capacity = parseInt(storedCapacity, 10);
-    configCapacity.value = co2Capacity;
+  if (storedFullWeight) {
+    weightFull = parseInt(storedFullWeight, 10);
+    configFullWeight.value = weightFull;
   }
   if (storedHistory) {
     history = JSON.parse(storedHistory);
   }
   
+  recalculateDerivedValues();
   updateConfigLimits();
 }
 
 // Save config to Local Storage
 function saveConfigToLocalStorage() {
-  localStorage.setItem('co2_tare_weight', tareWeight);
-  localStorage.setItem('co2_capacity', co2Capacity);
+  localStorage.setItem('co2_tare_stamped', tareStamped);
+  localStorage.setItem('co2_full_weight', weightFull);
 }
 
 // Update configuration limits and range sliders
 function updateConfigLimits() {
-  const fullWeight = tareWeight + co2Capacity;
+  const fullWeight = weightFull;
   const halfWeight = Math.round(tareWeight + co2Capacity / 2);
 
   // Update slider bounds
@@ -198,21 +212,23 @@ configHeader.addEventListener('click', () => {
 });
 
 // Config Input Handlers
-configTare.addEventListener('input', (e) => {
+configTareStamped.addEventListener('input', (e) => {
   let val = parseInt(e.target.value, 10);
-  if (!isNaN(val) && val >= 400 && val <= 1000) {
-    tareWeight = val;
+  if (!isNaN(val) && val >= 300 && val <= 1000) {
+    tareStamped = val;
     saveConfigToLocalStorage();
+    recalculateDerivedValues();
     updateConfigLimits();
     updateFillLevel(currentWeight);
   }
 });
 
-configCapacity.addEventListener('input', (e) => {
+configFullWeight.addEventListener('input', (e) => {
   let val = parseInt(e.target.value, 10);
-  if (!isNaN(val) && val >= 200 && val <= 1000) {
-    co2Capacity = val;
+  if (!isNaN(val) && val >= 500 && val <= 2000) {
+    weightFull = val;
     saveConfigToLocalStorage();
+    recalculateDerivedValues();
     updateConfigLimits();
     updateFillLevel(currentWeight);
   }
@@ -220,13 +236,14 @@ configCapacity.addEventListener('input', (e) => {
 
 // Restore Defaults
 restoreDefaultsBtn.addEventListener('click', () => {
-  tareWeight = 730;
-  co2Capacity = 425;
-  configTare.value = tareWeight;
-  configCapacity.value = co2Capacity;
+  tareStamped = 680;
+  weightFull = 1155;
+  configTareStamped.value = tareStamped;
+  configFullWeight.value = weightFull;
   saveConfigToLocalStorage();
+  recalculateDerivedValues();
   updateConfigLimits();
-  updateFillLevel(tareWeight + co2Capacity); // set to full default on reset
+  updateFillLevel(weightFull); // set to full default on reset
 });
 
 // History Tracking Logic

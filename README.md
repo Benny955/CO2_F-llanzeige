@@ -6,14 +6,18 @@ Eine elegante, interaktive Web-App zur Berechnung und Visualisierung des Füllst
 
 ## Features
 
-- **Formelbasierte Berechnung**: Berechnet den präzisen Füllstand über deine Formel `(Gewicht - Tara) / CO2-Netto-Kapazität`.
+- **Formelbasierte Berechnung**: Berechnet den präzisen Füllstand über deine Formel `(Gewicht - Leergewicht) / CO2-Netto-Kapazität`.
+  - Das Leergewicht der leeren Flasche wird aus der `eingeprägten Tara + 50g` (Ventilkopf) berechnet.
+  - Die CO₂-Kapazität wird aus `Vollgewicht - Leergewicht` berechnet.
 - **Lebendige Visualisierung**: Ein liebevoll gestalteter SVG-Zylinder mit animierten Wellen und einem blubbernden Füllstand, der sich dynamisch anpasst.
 - **iPhone / Safari Optimiert**: 
   - Volle PWA-Unterstützung (Progressive Web App). Kann als App auf dem Homescreen installiert werden.
   - Funktioniert komplett offline dank Service Worker.
   - Verhindert lästiges Auto-Zoomen bei Eingabefeldern unter iOS.
   - Unterstützt die iOS Safe-Area (Notch & Home-Indikator).
-- **Zylinder-Einstellungen**: Tara (Standard 730g) und Netto-CO₂ (Standard 425g) können in den Einstellungen angepasst werden.
+- **Zylinder-Einstellungen**: 
+  - **Eingeprägte Tara (g)**: Vom Flaschenhals ablesbarer Wert (z. B. 680g). Die App rechnet automatisch 50g für das Ventil dazu (Leergewicht = 730g).
+  - **Vollgewicht (g)**: Das Gewicht des vollen Zylinders (z. B. 1155g). Das Netto-CO₂ (z. B. 425g) wird daraus abgeleitet.
 - **Messverlauf**: Speichert deine Messungen mit Zeitstempel direkt im Browser (`localStorage`).
 
 ---
